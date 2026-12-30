@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swashly mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --roast: #3f2417;
+  --saddle: #8a5a3b;
+  --caramel: #e0a458;
+  --crema: #f4ece2;
+  --paper: #fffdf9;
+  --ink: #1d130d;
+  --muted: #7d6a5d;
+  --near: #2b6cb0;
+  --far: #d9541e;
+  --shadow: 0 18px 40px rgb(63 36 23 / 0.22);
+}
+* { box-sizing: border-box; margin: 0; }
+body {
+  font-family: Lexend, system-ui, sans-serif;
+  background: var(--crema);
+  color: var(--ink);
+  min-height: 100vh;
+  padding-bottom: 40px;
+}
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; background: none; }
+:focus-visible { outline: 3px solid var(--caramel); outline-offset: 3px; }
+.top {
+  background: var(--roast);
+  color: var(--paper);
+  border-radius: 0 0 44px 44px;
+  padding: 24px 20px 150px;
+}
+.wrap { width: min(860px, 100%); margin: 0 auto; }
+.bar { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; }
+h1 { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.01em; }
+.name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 6px 6px 6px 20px;
+}
+.name input { border: 0; background: none; width: 150px; outline: 0; }
+.name:focus-within { outline: 3px solid var(--caramel); outline-offset: 3px; }
+.primary {
+  background: var(--caramel);
+  color: var(--ink);
+  font-weight: 500;
+  border-radius: 999px;
+  padding: 11px 24px;
+}
+.modes {
+  display: flex;
+  gap: 4px;
+  width: fit-content;
+  margin: 28px auto 0;
+  padding: 5px;
+  border-radius: 999px;
+  background: rgb(255 253 249 / 0.12);
+}
+.modes button { color: var(--paper); border-radius: 999px; padding: 9px 26px; }
+.modes button[aria-pressed="true"] { background: var(--paper); color: var(--roast); font-weight: 500; }
+main { width: min(860px, calc(100% - 28px)); margin: -118px auto 0; }
+.sheet {
+  position: relative;
+  background: var(--paper);
+  border-radius: 32px;
+  box-shadow: var(--shadow);
+  padding: 18px;
+}
+.sheet svg { display: block; width: 100%; height: auto; aspect-ratio: 560 / 270; }
+.rule { stroke: #e8ddd0; stroke-width: 1.5; }
+.stroke { fill: none; stroke: var(--ink); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
+.ghost { fill: none; stroke: var(--caramel); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.hint { color: var(--muted); font-weight: 300; padding: 0 8px; min-height: 1.5em; }
+.score {
+  position: absolute;
+  top: -22px;
+  right: 22px;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: var(--caramel);
+  box-shadow: var(--shadow);
+  display: grid;
+  place-content: center;
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.score small { font-size: 0.72rem; font-weight: 400; }
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+  padding: 0 8px 4px;
+}
+.controls label { display: flex; align-items: center; gap: 12px; flex: 1; max-width: 340px; }
+input[type="range"] { flex: 1; min-width: 80px; accent-color: var(--saddle); }
+.legend { display: flex; align-items: center; gap: 10px; }
+.legend i { width: 140px; height: 10px; border-radius: 9px; background: linear-gradient(90deg, var(--near), #b9a9a0, var(--far)); }
+[hidden] { display: none !important; }
+h2 { font-size: 1.05rem; font-weight: 500; margin: 30px 6px 12px; }
+.styles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.styles button {
+  background: var(--paper);
+  border-radius: 22px;
+  padding: 10px 10px 12px;
+  border: 2px solid transparent;
+}
+.styles button[aria-pressed="true"] { border-color: var(--saddle); background: #fff6ea; }
+.styles svg { display: block; width: 100%; height: auto; }
+.styles .stroke { stroke-width: 7; }
+@media (max-width: 560px) {
+  .top { border-radius: 0 0 32px 32px; }
+  .name { width: 100%; }
+  .name input { flex: 1; width: 0; }
+  .modes { width: 100%; }
+  .modes button { flex: 1; padding: 9px 0; }
+  .sheet { padding: 8px 8px 14px; border-radius: 26px; }
+  .styles { gap: 8px; }
+  .score { width: 76px; height: 76px; font-size: 1.6rem; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="bar">
+      <h1>Swashly</h1>
+      <form class="name" onsubmit="return false">
+        <input aria-label="Your name" value="Nell">
+        <button class="primary">Write it</button>
+      </form>
+    </div>
+    <div class="modes" role="group" aria-label="Mode">
+      <button data-mode="watch" aria-pressed="true">Watch</button>
+      <button data-mode="trace" aria-pressed="false">Trace</button>
+      <button data-mode="score" aria-pressed="false">Score</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="sheet">
+    <div class="score" hidden>82<small>out of 100</small></div>
+    <svg id="board" viewBox="20 20 500 241" aria-label="Signature canvas">
+      <line class="rule" x1="50" y1="172" x2="490" y2="172"/>
+      <g id="art"></g>
+      <circle id="pen" r="8" fill="#e0a458" stroke="#3f2417" stroke-width="3"/>
+    </svg>
+    <p class="hint" id="hint"></p>
+    <div class="controls">
+      <button class="primary" id="action">Replay</button>
+      <label id="fade" hidden>Faint copy <input type="range" min="0" max="100" value="55"></label>
+      <div class="legend" id="legend" hidden><span>Close</span><i></i><span>Far</span></div>
+    </div>
+  </section>
+
+  <h2>Pick a style</h2>
+  <div class="styles">
+    <button data-style="0" aria-pressed="true">Flowing</button>
+    <button data-style="1" aria-pressed="false">Upright</button>
+    <button data-style="2" aria-pressed="false">Slanted</button>
+  </div>
+</main>
+
+<script>
+const paths = [
+  "M70 172C82 140 98 95 112 72C118 100 132 145 152 170C166 138 182 95 200 68",
+  "M196 150C220 148 252 132 248 118C244 104 218 118 214 140C210 168 236 182 268 164C300 142 330 90 322 70C314 54 296 100 292 138C288 172 304 182 326 168C358 144 386 90 378 70C370 54 352 100 348 138C344 174 368 184 404 156",
+  "M96 208C180 196 330 188 470 194"
+];
+const styles = [
+  { slant: 0, count: 3 },
+  { slant: 8, count: 2 },
+  { slant: -16, count: 3 }
+];
+const NS = "http://www.w3.org/2000/svg";
+const art = document.getElementById("art");
+const pen = document.getElementById("pen");
+const hint = document.getElementById("hint");
+const action = document.getElementById("action");
+const range = document.querySelector("#fade input");
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let mode = "watch";
+let style = 0;
+let run = 0;
+
+const skew = i => `translate(${-Math.tan(styles[i].slant * Math.PI / 180) * 140} 0) skewX(${styles[i].slant})`;
+
+function make(tag, attrs, parent) {
+  const el = document.createElementNS(NS, tag);
+  for (const key in attrs) el.setAttribute(key, attrs[key]);
+  parent.appendChild(el);
+  return el;
+}
+
+function strokes(cls, parent) {
+  return paths.slice(0, styles[style].count).map(d => make("path", { d, class: cls }, parent));
+}
+
+async function replay() {
+  const id = ++run;
+  art.replaceChildren();
+  art.setAttribute("transform", skew(style));
+  const list = strokes("stroke", art);
+  if (calm) {
+    pen.style.display = "none";
+    hint.textContent = `${list.length} strokes, written from left to right.`;
+    return;
+  }
+  list.forEach(p => {
+    p.style.strokeDasharray = p.getTotalLength();
+    p.style.strokeDashoffset = p.getTotalLength();
+    p.style.visibility = "hidden";
+  });
+  pen.style.display = "";
+  pen.setAttribute("transform", skew(style));
+  for (let i = 0; i < list.length; i++) {
+    const path = list[i];
+    const length = path.getTotalLength();
+    hint.textContent = `Stroke ${i + 1} of ${list.length}`;
+    path.style.visibility = "visible";
+    await new Promise(done => {
+      let start;
+      const step = now => {
+        if (id !== run) return done();
+        start ??= now;
+        const at = Math.min(length, (now - start) * 0.42);
+        path.style.strokeDashoffset = length - at;
+        const point = path.getPointAtLength(at);
+        pen.setAttribute("cx", point.x);
+        pen.setAttribute("cy", point.y);
+        at < length ? requestAnimationFrame(step) : done();
+      };
+      requestAnimationFrame(step);
+    });
+    if (id !== run) return;
+    await new Promise(done => setTimeout(done, 250));
+    if (id !== run) return;
+  }
+  pen.style.display = "none";
+}
+
+function trace() {
+  run++;
+  art.replaceChildren();
+  art.setAttribute("transform", skew(style));
+  const ghost = make("g", { id: "ghost", opacity: range.value / 100 }, art);
+  const list = strokes("ghost", ghost);
+  make("path", { d: paths[0], class: "stroke", transform: "translate(3 2)" }, art);
+  const next = list[1].getPointAtLength(0);
+  pen.style.display = "";
+  pen.setAttribute("transform", skew(style));
+  pen.setAttribute("cx", next.x);
+  pen.setAttribute("cy", next.y);
+  hint.textContent = "Start stroke 2 at the dot.";
+}
+
+function score() {
+  run++;
+  art.replaceChildren();
+  art.setAttribute("transform", skew(style));
+  pen.style.display = "none";
+  const ghost = make("g", { opacity: 0.35 }, art);
+  strokes("ghost", ghost).forEach(target => {
+    const length = target.getTotalLength();
+    let last;
+    for (let at = 0; at <= length; at += 6) {
+      const p = target.getPointAtLength(at);
+      const drift = Math.sin(at / 47) * Math.max(0, Math.sin(at / 131)) * 16;
+      const point = { x: p.x + drift * 0.5, y: p.y + drift };
+      if (last) {
+        const t = Math.min(1, Math.abs(drift) / 11);
+        const color = t < 0.5
+          ? `color-mix(in srgb, #b9a9a0 ${t * 200}%, #2b6cb0)`
+          : `color-mix(in srgb, #d9541e ${(t - 0.5) * 200}%, #b9a9a0)`;
+        make("line", { x1: last.x, y1: last.y, x2: point.x, y2: point.y, "stroke-width": 4 + t * 4, "stroke-linecap": "round", style: `stroke:${color}` }, art);
+      }
+      last = point;
+    }
+  });
+  hint.textContent = "You drifted most on the thick orange parts.";
+}
+
+const views = { watch: replay, trace, score };
+const labels = { watch: "Replay", trace: "Clear", score: "Try again" };
+
+function show(next) {
+  mode = next;
+  document.querySelectorAll("[data-mode]").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === mode));
+  document.getElementById("fade").hidden = mode !== "trace";
+  document.getElementById("legend").hidden = mode !== "score";
+  document.querySelector(".score").hidden = mode !== "score";
+  action.textContent = labels[mode];
+  views[mode]();
+}
+
+document.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => show(b.dataset.mode));
+action.onclick = () => show(mode === "score" ? "trace" : mode);
+range.oninput = () => document.getElementById("ghost").setAttribute("opacity", range.value / 100);
+
+document.querySelectorAll("[data-style]").forEach(button => {
+  const i = Number(button.dataset.style);
+  const svg = make("svg", { viewBox: "40 40 460 190", "aria-hidden": "true" }, button);
+  button.prepend(svg);
+  const group = make("g", { transform: skew(i) }, svg);
+  paths.slice(0, styles[i].count).forEach(d => make("path", { d, class: "stroke" }, group));
+  button.onclick = () => {
+    style = i;
+    document.querySelectorAll("[data-style]").forEach(b => b.setAttribute("aria-pressed", b === button));
+    show(mode);
+  };
+});
+
+show("watch");
+</script>
+</body>
+</html>
