@@ -3,16 +3,27 @@ import { checkHealth } from './lib/health'
 
 function App() {
   const [status, setStatus] = useState('checking')
-
+  
+  // checks the API once when the page first appears
   useEffect(() => {
     checkHealth().then((ok) => setStatus(ok ? 'connected' : 'not reachable'))
   }, [])
 
   return (
-    <main>
-      <h1>Swashly</h1>
-      <p>API: {status}</p>
-    </main>
+    <>
+      <header className="top">
+        <div className="wrap">
+          <h1>Swashly</h1>
+        </div>
+      </header>
+      <main>
+        {/* the sheet of paper where the signatures will be drawn */}
+        <section className="sheet"> 
+          <div className="page" />
+          <p className="status">API: {status}</p>
+        </section>
+      </main>
+    </>
   )
 }
 

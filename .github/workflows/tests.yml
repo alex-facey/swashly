@@ -1,5 +1,6 @@
 name: tests
 
+# runs the tests on every push and pull requests
 on: [push, pull_request]
 
 jobs:
