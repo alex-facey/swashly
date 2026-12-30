@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Swashly
+CLAUDE.md
+.claude/
+data/
+AGENTS.md
+.agents/
+.codex/
