@@ -24,7 +24,7 @@ Steps 2 to 5 run in Python. The page only records, draws and shows results.
 - A single-stroke font (letters stored as pen paths in drawing order; the Hershey fonts are the first choice, licence checked in step 3)
 - pytest, Vitest and GitHub Actions (tests run on every push)
 - Vercel (the page) and Render (Flask), both free tiers
-- Design skill for the coding agent: Anthropic's `frontend-design`
+- Design skill: `frontend-design`
 
 ## Look
 
@@ -48,7 +48,7 @@ A page that feels like paper and ink and not like a form: the canvas is the main
   - [ ] venv, requirements.txt, folders, .gitignore
   - [ ] Vite, React and TypeScript page (made with `npm create vite@latest web -- --template react-ts`), Flask API, the page calls `/health`
   - [ ] GitHub Actions runs pytest and Vitest on every push
-  - [ ] AI installs the design skill itself by running `npx -y skills add anthropics/skills --skill frontend-design --agent codex` (`--agent claude-code` in Claude Code), then I start a new session if it doesn't show up in the skills list
+  - [ ] AI installs the `frontend-design` skill itself, then I start a new session if it doesn't show up in the skills list
   - [ ] I put inspiration screenshots in `inspo/`; AI describes the look back to me
   - [ ] HTML mockup of the main screen that I approve first
   - [ ] Tests, doc
