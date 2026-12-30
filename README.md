@@ -4,7 +4,7 @@ Design a signature, then make it muscle memory. Type your name, trace a signatur
 
 ## Why
 
-I don't have a go-to signature of my own. The tools I found only give you a picture of a signature, and the apps that teach you to write one are made for iPhone and iPad. I wanted a free web app that helps you design a signature and then practise it until you can sign it the same way every time, even if you never learned cursive.
+I don't have a signature of my own. I never learned cursive and my handwriting is bad. The tools I found only give you a picture of a signature, and none of them teach you to actually write it. I wanted a free web app that helps you design a signature and then practise it until you can sign it the same way every time, even if you never learned cursive.
 
 ## Features
 
